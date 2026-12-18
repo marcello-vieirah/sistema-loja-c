@@ -1,7 +1,16 @@
 # Sistema de Cadastro em C
 
 ## Tema
-A definir após o sorteio.
+**Loja** — sistema de cadastro e controle de estoque de produtos em modo texto.
+
+Campos do registro (`Produto`):
+- `codigo` (inteiro, único)
+- `nome` (texto)
+- `categoria` (texto)
+- `preco` (número decimal, não negativo)
+- `quantidade` (inteiro, não negativo)
+
+Consulta específica: listar produtos com estoque abaixo de uma quantidade informada.
 
 ## Integrantes
 - Marcello Vieira (`@marcello-vieirah`)
@@ -15,5 +24,16 @@ A definir após o sorteio.
 - Limpar arquivos de compilação: `make clean`
 
 ## Formato do arquivo de dados
-A definir conforme os campos do tema sorteado.
+Os registros são armazenados em `dados/produtos.txt`, um produto por linha, com os campos separados por `;`:
 
+```text
+codigo;nome;categoria;preco;quantidade
+```
+
+Exemplo:
+
+```text
+1;Teclado Mecanico;Perifericos;199.90;15
+```
+
+Por ser o delimitador do arquivo, o caractere `;` não é permitido nos campos de texto.
