@@ -37,3 +37,11 @@ Exemplo:
 ```
 
 Por ser o delimitador do arquivo, o caractere `;` não é permitido nos campos de texto.
+
+## Gerenciamento de Memória
+
+O sistema utiliza **alocação dinâmica** em vez de um vetor de tamanho fixo:
+
+- `malloc`: aloca a capacidade inicial da lista de produtos ao iniciar o programa.
+- `realloc`: expande a capacidade automaticamente quando necessário (no carregamento do arquivo e ao cadastrar novos produtos).
+- `free`: libera a memória alocada ao encerrar o sistema.
