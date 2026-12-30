@@ -1,5 +1,9 @@
 #include <stdio.h>
+#include <stdlib.h>
+#include "produto.h"
+#include "arquivo.h"
 
+#define CAPACIDADE_INICIAL 4
 
 void mostrar_tela(void) {
     printf("\n=== SISTEMA DE LOJA ===\n");
@@ -15,45 +19,63 @@ void mostrar_tela(void) {
 }
 
 
-int main(){
-    int opcao;
+int main(void) {
+    int capacidade = CAPACIDADE_INICIAL;
+    int total = 0;
+    Produto *produtos = malloc((size_t)capacidade * sizeof(Produto));
 
+    if (produtos == NULL) {
+        printf("Erro ao alocar memoria inicial!\n");
+        return 1;
+    }
+
+    carregar_produtos(ARQUIVO_DADOS, &produtos, &total, &capacidade);
+
+    int opcao;
     do {
         mostrar_tela();
 
-        if (scanf("%d", &opcao) != 1){
-            while (getchar() != '\n');
+        int leitura = scanf("%d", &opcao);
+        if (leitura == EOF) {
+            printf("\nEntrada encerrada. Saindo...\n");
+            break;
+        }
+        if (leitura != 1) {
+            int c;
+            while ((c = getchar()) != '\n' && c != EOF);
             opcao = -1;
         }
 
-        switch (opcao){
+        switch (opcao) {
             case 0:
-                printf("opção 0 selecionada\n");
+                if (salvar_produtos(ARQUIVO_DADOS, produtos, total)) {
+                    printf("Dados salvos em %s. Saindo...\n", ARQUIVO_DADOS);
+                }
                 break;
             case 1:
-                printf("opção 1 selecionada\n");
+                cadastrar_produtos(&produtos, &total, &capacidade);
                 break;
             case 2:
-                printf("opção 2 selecionada\n");
+                listar_produtos(produtos, total);
                 break;
             case 3:
-                printf("opção 3 selecionada\n");
+                consultar_produto(produtos, total);
                 break;
             case 4:
-                printf("opção 4 selecionada\n");
+                alterar_produto(produtos, total);
                 break;
             case 5:
-                printf("opção 5 selecionada\n");
+                excluir_produto(produtos, &total);
                 break;
             case 6:
-                printf("opção 6 selecionada\n");
+                consultar_estoque_baixo(produtos, total);
                 break;
             default:
-                printf("opção inválida\n");
+                printf("Opcao invalida!\n");
                 break;
         }
-        
     } while (opcao != 0);
-    
-    return 0;    
+
+    free(produtos);
+    return 0;
 }

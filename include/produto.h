@@ -17,7 +17,7 @@ typedef struct {
 
 void cadastrar_produtos(Produto **produtos, int *total, int *capacidade);
 void listar_produtos(Produto produtos[], int total);
-
+void consultar_estoque_baixo(const Produto produtos[], int total);
 
 int buscar_por_codigo(const Produto produtos[], int total, int codigo);
 void consultar_produto(const Produto produtos[], int total);
