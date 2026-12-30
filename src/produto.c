@@ -179,3 +179,47 @@ void listar_produtos(Produto produtos[], int total) {
                produtos[i].quantidade);
     }
 }
+
+void consultar_estoque_baixo(const Produto produtos[], int total) {
+    if (total == 0) {
+        printf("\nNenhum produto cadastrado.\n");
+        return;
+    }
+
+    int limite;
+    printf("\n--- CONSULTA DE ESTOQUE BAIXO ---\n");
+    printf("Exibir produtos com estoque abaixo de qual quantidade? ");
+
+    if (scanf("%d", &limite) != 1 || limite < 0) {
+        int c;
+        while ((c = getchar()) != '\n' && c != EOF);
+        printf("Quantidade invalida! Digite um numero inteiro nao negativo.\n");
+        return;
+    }
+
+    int encontrados = 0;
+
+    printf("\nProdutos com estoque abaixo de %d unidade(s):\n", limite);
+    printf("%-6s | %-36s | %-12s | %10s | %10s\n",
+           "COD", "NOME", "CATEGORIA", "PRECO (R$)", "QTD");
+    printf("-------------------------------------------------------------------------------------\n");
+
+    for (int i = 0; i < total; i++) {
+        if (produtos[i].quantidade < limite) {
+            printf("%-6d | %-36s | %-12s | %10.2f | %10d\n",
+                   produtos[i].codigo,
+                   produtos[i].nome,
+                   produtos[i].categoria,
+                   produtos[i].preco,
+                   produtos[i].quantidade);
+            encontrados++;
+        }
+    }
+
+    if (encontrados == 0) {
+        printf("Nenhum produto encontrado com estoque abaixo de %d.\n", limite);
+    } else {
+        printf("-------------------------------------------------------------------------------------\n");
+        printf("Total de produtos em alerta: %d\n", encontrados);
+    }
+}
