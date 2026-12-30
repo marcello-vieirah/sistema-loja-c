@@ -223,3 +223,116 @@ void consultar_estoque_baixo(const Produto produtos[], int total) {
         printf("Total de produtos em alerta: %d\n", encontrados);
     }
 }
+
+static void limpar_linha(void) {
+    int c;
+    while ((c = getchar()) != '\n' && c != EOF);
+}
+
+static int ler_codigo(int *codigo) {
+    printf("Digite o codigo do produto: ");
+    int leitura = scanf("%d", codigo);
+    limpar_linha();
+    if (leitura != 1) {
+        printf("Codigo invalido!\n");
+        return 0;
+    }
+    return 1;
+}
+
+static int ler_texto(const char *mensagem, char destino[], int tamanho) {
+    while (1) {
+        printf("%s", mensagem);
+        if (fgets(destino, tamanho, stdin) == NULL) return 0;
+        if (strchr(destino, '\n') == NULL) {
+            limpar_linha();
+            printf("Texto muito longo!\n");
+            continue;
+        }
+        destino[strcspn(destino, "\n")] = '\0';
+        if (strlen(destino) > 0 && strchr(destino, ';') == NULL) return 1;
+        printf("Texto invalido!\n");
+    }
+}
+
+int buscar_por_codigo(const Produto produtos[], int total, int codigo) {
+    for (int i = 0; i < total; i++) {
+        if (produtos[i].codigo == codigo) return i;
+    }
+    return -1;
+}
+
+void consultar_produto(const Produto produtos[], int total) {
+    int codigo;
+    if (!ler_codigo(&codigo)) return;
+
+    int pos = buscar_por_codigo(produtos, total, codigo);
+    if (pos == -1) {
+        printf("Produto nao encontrado!\n");
+        return;
+    }
+    printf("Codigo: %d\nNome: %s\nCategoria: %s\nPreco: %.2f\nEstoque: %d\n",
+           produtos[pos].codigo, produtos[pos].nome, produtos[pos].categoria,
+           produtos[pos].preco, produtos[pos].quantidade);
+}
+
+void alterar_produto(Produto produtos[], int total) {
+    int codigo;
+    if (!ler_codigo(&codigo)) return;
+
+    int pos = buscar_por_codigo(produtos, total, codigo);
+    if (pos == -1) {
+        printf("Produto nao encontrado!\n");
+        return;
+    }
+
+    Produto novo = produtos[pos];
+
+    if (!ler_texto("Novo nome: ", novo.nome, TAM_NOME)) return;
+    if (!ler_texto("Nova categoria: ", novo.categoria, TAM_CATEGORIA)) return;
+
+    printf("Novo preco: ");
+    int leitura = scanf("%lf", &novo.preco);
+    limpar_linha();
+    if (leitura != 1 || novo.preco < 0) {
+        printf("Preco invalido! Nada foi alterado.\n");
+        return;
+    }
+
+    printf("Nova quantidade: ");
+    leitura = scanf("%d", &novo.quantidade);
+    limpar_linha();
+    if (leitura != 1 || novo.quantidade < 0) {
+        printf("Quantidade invalida! Nada foi alterado.\n");
+        return;
+    }
+
+    produtos[pos] = novo;
+    printf("Produto alterado com sucesso!\n");
+}
+
+void excluir_produto(Produto produtos[], int *total) {
+    int codigo;
+    if (!ler_codigo(&codigo)) return;
+
+    int pos = buscar_por_codigo(produtos, *total, codigo);
+    if (pos == -1) {
+        printf("Produto nao encontrado!\n");
+        return;
+    }
+
+    char resposta;
+    printf("Excluir \"%s\"? (s/n): ", produtos[pos].nome);
+    if (scanf(" %c", &resposta) != 1) return;
+    limpar_linha();
+    if (resposta != 's' && resposta != 'S') {
+        printf("Exclusao cancelada.\n");
+        return;
+    }
+
+    for (int i = pos; i < *total - 1; i++) {
+        produtos[i] = produtos[i + 1];
+    }
+    (*total)--;
+    printf("Produto excluido!\n");
+}
