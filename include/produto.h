@@ -19,4 +19,8 @@ void cadastrar_produtos(Produto **produtos, int *total, int *capacidade);
 void listar_produtos(Produto produtos[], int total);
 
 
+int buscar_por_codigo(const Produto produtos[], int total, int codigo);
+void consultar_produto(const Produto produtos[], int total);
+void alterar_produto(Produto produtos[], int total);
+void excluir_produto(Produto produtos[], int *total);
 #endif
