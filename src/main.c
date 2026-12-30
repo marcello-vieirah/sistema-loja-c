@@ -54,6 +54,7 @@ int main(void) {
                 break;
             case 1:
                 cadastrar_produtos(&produtos, &total, &capacidade);
+                salvar_produtos(ARQUIVO_DADOS, produtos, total);
                 break;
             case 2:
                 listar_produtos(produtos, total);
@@ -63,9 +64,11 @@ int main(void) {
                 break;
             case 4:
                 alterar_produto(produtos, total);
+                salvar_produtos(ARQUIVO_DADOS, produtos, total);
                 break;
             case 5:
                 excluir_produto(produtos, &total);
+                salvar_produtos(ARQUIVO_DADOS, produtos, total);
                 break;
             case 6:
                 consultar_estoque_baixo(produtos, total);
