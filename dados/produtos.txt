@@ -1,0 +1,6 @@
+101;Placa de video RTX 5090;Hardware;50000.00;1000000
+201;Grand Theft Auto 6;Jogos;0.16;10
+102;Gabinete Gamer Mid Tower;Hardware;349.99;15
+301;Teclado Mecanico RGB;Perifericos;249.99;8
+103;Placa Mae Asus Rog Strix B550-F;Hardware;1349.99;4
+104;Memoria RAM Kingston Fury Beast 16GB;Hardware;1499.99;3
